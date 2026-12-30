@@ -67,7 +67,8 @@ export async function getRooms(): Promise<Room[]> {
     return ROOMS;
   }
 
-  return data.map((r) => ({
+  // Keep the public catalog aligned with the rooms accepted by the booking API.
+  return data.filter((r) => VALID_ROOM_IDS.includes(r.id)).map((r) => ({
     id: r.id,
     name: r.name,
     type: mapDbTypeToRoomType(r.type),
